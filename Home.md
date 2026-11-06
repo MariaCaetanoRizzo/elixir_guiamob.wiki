@@ -15,6 +15,27 @@ Sua interface utiliza uma identidade visual baseada em tons de roxo, com cartõe
 - **JSON:** utilizado para armazenar e organizar as informações dos personagens e conteúdos das páginas.
 - **Material Design:** utilizado como base para os componentes visuais e de navegação.
 
+## Referências e base de desenvolvimento
+
+O desenvolvimento do Elixir Corp teve como ponto de partida a estrutura de um aplicativo Flutter desenvolvido anteriormente para o projeto *Querida, Encolhi as Crianças*.
+
+O projeto original foi utilizado como referência para a organização das telas, navegação entre páginas, disposição dos elementos visuais e implementação do carrossel de personagens.
+
+**Projeto utilizado como referência:**  
+[Querida, Encolhi as Crianças — GitHub](https://github.com/MariaCaetanoRizzo/flutter_filme_1.git)
+
+A partir dessa base, foram realizadas adaptações e modificações para atender à identidade visual e às funcionalidades específicas do Elixir Corp.
+
+Entre as principais alterações estão:
+
+- Reformulação da identidade visual e da paleta de cores.
+- Adaptação das páginas e dos conteúdos apresentados.
+- Reorganização da navegação do aplicativo.
+- Implementação e adaptação do carregamento de informações por arquivos JSON.
+- Modificação dos componentes visuais para atender à proposta do projeto.
+
+**Observação:** O projeto original foi utilizado como referência estrutural, servindo de base para o desenvolvimento das funcionalidades e adaptações próprias do Elixir Corp.
+
 ## Widgets utilizados
 
 O projeto foi desenvolvido utilizando os widgets nativos do Flutter, principalmente os disponíveis na biblioteca `Material`.
