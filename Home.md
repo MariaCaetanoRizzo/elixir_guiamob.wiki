@@ -15,6 +15,76 @@ Sua interface utiliza uma identidade visual baseada em tons de roxo, com cartõe
 - **JSON:** utilizado para armazenar e organizar as informações dos personagens e conteúdos das páginas.
 - **Material Design:** utilizado como base para os componentes visuais e de navegação.
 
+## Widgets utilizados
+
+O projeto foi desenvolvido utilizando os widgets nativos do Flutter, principalmente os disponíveis na biblioteca `Material`.
+
+### Estrutura e organização das telas
+
+| Widget | Função |
+|---|---|
+| `MaterialApp` | Configura o aplicativo, o tema e a navegação. |
+| `Scaffold` | Define a estrutura básica das páginas. |
+| `AppBar` | Cria a barra superior com o título e o menu de navegação. |
+| `PreferredSize` | Define o espaço reservado para o menu na barra superior. |
+| `Container` | Cria áreas com cores, margens, bordas e sombras. |
+| `Center` | Centraliza os elementos na tela. |
+| `SizedBox` | Define dimensões e espaçamentos. |
+| `Column` | Organiza os elementos verticalmente. |
+| `Row` | Organiza os elementos horizontalmente. |
+| `Expanded` | Faz um elemento ocupar o espaço disponível. |
+| `Padding` | Adiciona espaçamento interno ao redor de um elemento. |
+| `Stack` | Permite sobrepor elementos, como a camada escura sobre o logotipo. |
+
+### Navegação e interação
+
+| Widget | Função |
+|---|---|
+| `TextButton` | Cria os botões do menu de navegação. |
+| `ElevatedButton` | Cria botões para acessar outras páginas. |
+| `ElevatedButton.icon` | Cria botões que combinam ícones e textos. |
+| `IconButton` | Cria botões com ícones, utilizados para navegar pelo carrossel. |
+| `Icon` | Exibe ícones, como setas e estrelas. |
+
+### Imagens e conteúdo visual
+
+| Widget | Função |
+|---|---|
+| `Image.asset` | Exibe imagens armazenadas nos arquivos do projeto. |
+| `Image.network` | Exibe imagens carregadas por meio de URLs. |
+| `ClipRRect` | Arredonda os cantos de imagens e outros elementos. |
+| `Text` | Exibe textos, títulos, descrições e informações. |
+
+### Listas e rolagem
+
+| Widget | Função |
+|---|---|
+| `SingleChildScrollView` | Permite rolar páginas que possuem conteúdo maior que a tela. |
+| `ListView` | Exibe listas roláveis, como a relação de personagens e integrantes. |
+| `PageView.builder` | Cria o carrossel interativo de personagens, permitindo navegar entre eles. |
+
+### Carregamento de dados
+
+| Widget | Função |
+|---|---|
+| `FutureBuilder` | Atualiza a interface conforme os dados dos arquivos JSON são carregados. |
+| `CircularProgressIndicator` | Exibe um indicador visual enquanto os dados estão sendo carregados. |
+
+### Widgets personalizados
+
+Além dos widgets nativos, o projeto possui componentes próprios:
+
+- `MainApp`: estrutura principal do aplicativo.
+- `PaginaDetalhes`: estrutura reutilizável para as páginas de conteúdo.
+- `construirCardImagem()`: função que cria imagens com bordas arredondadas, sombras e imagem alternativa em caso de erro.
+- `HistoriaPage`: página de apresentação da história.
+- `PersonagensPage`: página com a lista de personagens.
+- `MascotePage`: página de apresentação do mascote.
+- `ProjetoPage`: página de apresentação do projeto.
+- `EquipePage`: página com os integrantes e suas funções.
+
+Os widgets foram combinados para criar uma interface organizada, com navegação entre páginas, listas dinâmicas, carregamento de dados JSON e apresentação de imagens.
+
 ## Funcionalidades
 
 ### 1. Página inicial
