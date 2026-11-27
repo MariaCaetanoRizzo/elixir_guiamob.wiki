@@ -3,288 +3,265 @@
 
 ## Sobre o projeto
 
-O **Elixir Corp** é um aplicativo desenvolvido utilizando **Flutter e Dart**, com o objetivo de apresentar informações sobre a empresa e seus projetos de maneira interativa e organizada.
+O **Elixir Corp** é um aplicativo desenvolvido utilizando Flutter e Dart, com o objetivo de apresentar informações sobre a empresa e seu projeto de maneira interativa e organizada.
 
-O aplicativo reúne diferentes páginas informativas, incluindo a história da empresa, os personagens, o mascote, a apresentação do projeto e a equipe de desenvolvimento.
+O aplicativo reúne páginas informativas sobre a história da Elixir Corp, os personagens do universo de Eucaliptos, a apresentação do projeto e a equipe de desenvolvimento.
 
-Sua interface utiliza uma identidade visual baseada em tons de roxo, com cartões, imagens, elementos interativos e recursos de navegação que proporcionam uma experiência intuitiva ao usuário.
+Sua interface utiliza uma identidade visual baseada em tons de roxo, com cartões, imagens, fontes personalizadas e elementos de navegação que facilitam a experiência do usuário.
 
 ## Tecnologias utilizadas
 
-| Tecnologia | Função |
-|---|---|
-| **Flutter** | Framework utilizado para o desenvolvimento da interface e estrutura do aplicativo. |
-| **Dart** | Linguagem de programação utilizada para implementar a lógica e os componentes do sistema. |
-| **JSON** | Formato utilizado para armazenar e organizar as informações dos personagens e conteúdos das páginas. |
-| **Material Design** | Utilizado como base para os componentes visuais e elementos de navegação. |
+- **Flutter:** framework utilizado para o desenvolvimento da interface.
+- **Dart:** linguagem de programação utilizada no desenvolvimento.
+- **JSON:** utilizado para armazenar e organizar as informações dos personagens e conteúdos das páginas.
+- **Material Design 3:** utilizado como base para os componentes visuais e de navegação.
+- **Google Fonts locais:** fontes personalizadas armazenadas na pasta `fontes`.
 
 ## Referências e base de desenvolvimento
 
 O desenvolvimento do Elixir Corp teve como ponto de partida a estrutura de um aplicativo Flutter desenvolvido anteriormente para o projeto *Querida, Encolhi as Crianças*.
 
-O projeto original serviu como referência para a organização das telas, navegação entre páginas, disposição dos elementos visuais e implementação do carrossel de personagens.
+A estrutura inicial foi utilizada como referência para a organização das telas, navegação entre páginas, disposição dos elementos visuais e implementação do carrossel de personagens.
 
 **Projeto utilizado como referência:**
 
 [Querida, Encolhi as Crianças — GitHub](https://github.com/MariaCaetanoRizzo/flutter_filme_1.git)
 
-A partir dessa estrutura inicial, foram realizadas adaptações para atender às necessidades, à identidade visual e às funcionalidades específicas do Elixir Corp.
-
-### Principais modificações
+A partir dessa base, foram realizadas adaptações para atender à identidade visual e às funcionalidades específicas do Elixir Corp, incluindo:
 
 - Reformulação da identidade visual e da paleta de cores.
 - Adaptação das páginas e dos conteúdos apresentados.
-- Reorganização dos elementos de navegação.
+- Reorganização da navegação do aplicativo.
 - Implementação do carregamento de informações por arquivos JSON.
-- Criação e adaptação de componentes visuais.
-- Desenvolvimento de páginas específicas para apresentar a história, o mascote, o projeto e a equipe.
+- Desenvolvimento de novos componentes visuais.
+- Implementação de recursos para apresentação detalhada dos personagens.
 
-> **Observação:** O projeto original foi utilizado como referência estrutural, mas o Elixir Corp possui adaptações próprias de interface, conteúdo e organização.
+## Widgets utilizados
 
----
+O projeto foi desenvolvido utilizando widgets nativos do Flutter, principalmente os disponíveis na biblioteca `Material`.
 
-# Widgets utilizados
-
-O projeto foi desenvolvido utilizando principalmente os widgets nativos do Flutter, disponíveis na biblioteca `Material`.
-
-## 1. Estrutura e organização das telas
+### Estrutura e organização das telas
 
 | Widget | Função |
 |---|---|
-| `MaterialApp` | Configura o aplicativo, o tema global e a navegação. |
+| `MaterialApp` | Configura o aplicativo, o tema e a navegação. |
 | `Scaffold` | Define a estrutura básica das páginas. |
-| `AppBar` | Cria a barra superior com o título e os elementos de navegação. |
-| `PreferredSize` | Define o espaço reservado para componentes personalizados na barra superior. |
+| `AppBar` | Cria a barra superior com o título e os atalhos de navegação. |
+| `PreferredSize` | Define o espaço reservado para os atalhos na barra superior. |
 | `Container` | Cria áreas com cores, margens, bordas e sombras. |
 | `Center` | Centraliza os elementos na tela. |
-| `SizedBox` | Define dimensões e espaçamentos entre componentes. |
+| `SizedBox` | Define dimensões e espaçamentos. |
 | `Column` | Organiza os elementos verticalmente. |
 | `Row` | Organiza os elementos horizontalmente. |
-| `Expanded` | Permite que um elemento ocupe o espaço disponível. |
+| `Expanded` | Faz um elemento ocupar o espaço disponível. |
 | `Padding` | Adiciona espaçamento interno ao redor de um elemento. |
-| `Stack` | Permite sobrepor elementos visuais, como imagens e camadas de cores. |
+| `ConstrainedBox` | Define limites para as dimensões dos elementos. |
+| `DecoratedBox` | Aplica decorações visuais, como gradientes. |
+| `Stack` | Permite sobrepor elementos visuais. |
+| `Positioned` | Posiciona elementos em locais específicos dentro de um `Stack`. |
+| `CircleAvatar` | Exibe a imagem da logo em formato circular. |
 
-## 2. Navegação e interação
+### Navegação e interação
 
 | Widget | Função |
 |---|---|
-| `TextButton` | Cria botões de texto utilizados na navegação. |
-| `ElevatedButton` | Cria botões elevados para acessar outras páginas. |
+| `InkWell` | Permite criar áreas interativas que respondem ao toque. |
+| `IconButton` | Cria botões com ícones utilizados na navegação do carrossel. |
 | `ElevatedButton.icon` | Cria botões que combinam ícones e textos. |
-| `IconButton` | Cria botões representados por ícones, utilizados principalmente no carrossel. |
-| `Icon` | Exibe ícones, como setas de navegação e estrelas. |
+| `Icon` | Exibe ícones utilizados na interface. |
+| `ExpansionTile` | Permite expandir informações adicionais sobre cada personagem. |
 
-## 3. Imagens e conteúdo visual
+### Imagens e conteúdo visual
 
 | Widget | Função |
 |---|---|
 | `Image.asset` | Exibe imagens armazenadas nos arquivos do projeto. |
-| `Image.network` | Exibe imagens carregadas por meio de endereços da internet. |
-| `ClipRRect` | Arredonda os cantos de imagens e outros elementos visuais. |
-| `Text` | Exibe títulos, descrições e demais informações textuais. |
+| `Image.network` | Exibe imagens carregadas por meio de URLs. |
+| `ClipRRect` | Arredonda os cantos de imagens e outros elementos. |
+| `Text` | Exibe títulos, descrições e demais informações. |
 
-## 4. Listas e rolagem
-
-| Widget | Função |
-|---|---|
-| `SingleChildScrollView` | Permite rolar páginas que possuem conteúdo maior que a área disponível na tela. |
-| `ListView` | Organiza elementos em listas roláveis, como personagens e integrantes da equipe. |
-| `PageView.builder` | Constrói o carrossel interativo de personagens, permitindo navegar entre diferentes páginas. |
-
-## 5. Carregamento de dados
+### Listas e rolagem
 
 | Widget | Função |
 |---|---|
-| `FutureBuilder` | Atualiza a interface de acordo com o estado do carregamento assíncrono dos dados. |
+| `SingleChildScrollView` | Permite rolar páginas que possuem conteúdo maior que a tela. |
+| `ListView` | Exibe listas roláveis e os atalhos horizontais de navegação. |
+| `PageView.builder` | Cria o carrossel interativo de personagens. |
+
+### Carregamento de dados
+
+| Widget | Função |
+|---|---|
+| `FutureBuilder` | Atualiza a interface conforme os dados dos arquivos JSON são carregados. |
 | `CircularProgressIndicator` | Exibe um indicador visual enquanto os dados estão sendo carregados. |
 
----
+### Widgets e componentes personalizados
 
-# Widgets e componentes personalizados
+Além dos widgets nativos, o projeto possui componentes e funções próprios:
 
-Além dos widgets nativos, o projeto possui classes e funções próprias para organizar a interface e facilitar a reutilização de componentes.
+- `MainApp`: estrutura principal do aplicativo.
+- `PaginaDetalhes`: estrutura reutilizável para as páginas de conteúdo.
+- `HistoriaPage`: página de apresentação da história da Elixir Corp.
+- `PersonagensPage`: página com a lista detalhada de personagens.
+- `ProjetoPage`: página de apresentação da proposta do projeto.
+- `EquipePage`: página com os integrantes e suas funções.
+- `construirCardImagem()`: função que exibe imagens locais ou da internet, com tratamento de erros e imagem alternativa.
+- `imagemSpritePersonagem()`: identifica a imagem utilizada no carrossel de personagens.
+- `imagemRenderPersonagem()`: identifica a imagem utilizada na apresentação detalhada dos personagens.
 
-| Componente | Responsabilidade |
-|---|---|
-| `MainApp` | Estrutura principal do aplicativo, responsável pela configuração inicial. |
-| `PaginaDetalhes` | Estrutura reutilizável para apresentar conteúdos informativos. |
-| `construirCardImagem()` | Função responsável pela criação de cartões de imagem com bordas arredondadas, sombras e tratamento de erros. |
-| `HistoriaPage` | Página responsável pela apresentação da história. |
-| `PersonagensPage` | Página que apresenta os personagens cadastrados. |
-| `MascotePage` | Página dedicada à apresentação do mascote. |
-| `ProjetoPage` | Página que apresenta as informações do projeto. |
-| `EquipePage` | Página destinada à apresentação dos integrantes e suas responsabilidades. |
+Os componentes foram organizados para permitir reutilização de estruturas, facilitar a manutenção e manter a identidade visual consistente.
 
-Esses componentes são combinados para construir uma interface organizada, com navegação entre páginas, apresentação de conteúdos dinâmicos, carregamento de arquivos JSON e exibição de imagens.
+## Funcionalidades
 
----
-
-# Funcionalidades
-
-## 1. Página inicial
+### 1. Página inicial
 
 A página inicial funciona como ponto central de navegação do aplicativo.
 
 Nela, o usuário encontra:
 
-- Logotipo do Elixir Corp.
-- Apresentação da história da empresa.
+- Logotipo da Elixir Corp.
+- Apresentação visual do projeto.
+- Seção de história.
 - Carrossel interativo de personagens.
-- Apresentação do mascote.
-- Apresentação do projeto.
+- Apresentação da proposta do projeto.
 - Seção da equipe de desenvolvimento.
 
-A página organiza essas informações em diferentes seções, permitindo que o usuário conheça os principais elementos do projeto sem precisar navegar inicialmente por diversas telas.
+A navegação superior permite acessar diretamente as páginas disponíveis.
 
-## 2. História
+### 2. História
 
-Apresenta informações relacionadas à origem e à trajetória da Elixir Corp.
+Apresenta informações sobre a origem da Elixir Corp, sua criação e o desenvolvimento de seus primeiros projetos.
 
-O conteúdo é carregado dinamicamente a partir do arquivo `projeto.json`, permitindo organizar o título, a imagem principal e os parágrafos apresentados na página.
+O conteúdo é carregado dinamicamente a partir do arquivo `projeto.json`.
 
-## 3. Personagens
+### 3. Personagens
 
-Apresenta os personagens cadastrados no arquivo `arquivo.json`.
+Apresenta os personagens que fazem parte do universo de Eucaliptos.
 
-Cada personagem possui as seguintes informações:
+As informações são armazenadas no arquivo JSON e organizadas por meio de uma estrutura de dados própria.
 
-| Campo | Descrição |
-|---|---|
-| ID | Identificação individual do personagem. |
-| Nome | Nome do personagem. |
-| Descrição | Informações e características do personagem. |
-| Personagem principal | Indica se o personagem é o principal. |
-| Imagem | Caminho ou endereço da imagem correspondente. |
+Cada personagem possui:
 
-A página inicial apresenta os personagens em um carrossel interativo, enquanto a página de personagens permite visualizar os registros em cartões individuais com imagem, nome e descrição.
+- ID de identificação.
+- Nome.
+- Descrição resumida.
+- Descrição detalhada.
+- Indicação de personagem principal.
+- Caminho da imagem.
 
-**Limite de exibição:** O aplicativo limita a leitura e apresentação a até 16 personagens.
+A página inicial apresenta os personagens em um carrossel interativo.
 
-## 4. Mascote
+Na página de personagens, cada integrante do elenco é apresentado em um cartão com imagem, nome e descrição. O componente `ExpansionTile` permite expandir as informações e visualizar a descrição completa e uma imagem adicional do personagem.
 
-Página destinada à apresentação do mascote do projeto, contendo título, imagem principal, descrição e informações complementares.
+O aplicativo limita a leitura a 16 personagens.
 
-O conteúdo é obtido a partir do arquivo `projeto.json`, permitindo organizar as informações sem precisar modificar diretamente a estrutura visual da página.
+### 4. Projeto
 
-## 5. Projeto
+Apresenta a proposta do trabalho de conclusão de curso, que envolve a utilização da gamificação como forma de interação com uma locadora de bicicletas e patinetes elétricos.
 
-Apresenta informações gerais sobre a proposta e o desenvolvimento do projeto.
+A experiência se passa na cidade fictícia de Eucaliptos, acompanhando o personagem Carlos Dias durante sua jornada pela cidade.
 
-A página utiliza conteúdo armazenado em JSON, podendo apresentar:
+O conteúdo é carregado dinamicamente pelo arquivo `projeto.json`.
 
-- Título.
-- Imagem.
-- Parágrafos.
-- Itens adicionais.
+### 5. Equipe de desenvolvimento
 
-## 6. Equipe de desenvolvimento
+Apresenta os integrantes responsáveis pelo desenvolvimento do projeto, suas imagens e respectivas funções.
 
-Apresenta os integrantes responsáveis pelo desenvolvimento do projeto, incluindo suas imagens e respectivas funções.
+## Organização dos arquivos
 
-A organização visual permite identificar os participantes e compreender suas responsabilidades dentro da equipe.
-
----
-
-# Organização dos arquivos
-
-A estrutura lógica utilizada pelo aplicativo organiza os arquivos de programação, imagens e dados em diretórios separados.
+Estrutura lógica identificada no repositório:
 
 ```text
 elixir_guiamob/
 │
-├── assets/
-│   ├── json/
-│   │   ├── arquivo.json
-│   │   └── projeto.json
-│   │
-│   └── img/
-│       ├── logoelixir.png
-│       ├── personagens/
-│       └── imagens dos integrantes
+├── fontes/
+│   ├── MomoTrust.ttf
+│   └── Redact.ttf
+│
+├── img/
+│   ├── personagens/
+│   ├── rendersEucaliptos/
+│   ├── logoelixir.png
+│   └── imagens dos integrantes e do projeto
+│
+├── json/
+│   ├── arquivo.json
+│   └── projeto.json
 │
 ├── lib/
 │   └── main.dart
 │
+├── android/
+├── ios/
+├── linux/
+├── macos/
+├── web/
+├── windows/
+│
 ├── pubspec.yaml
-├── pubspec.lock
 └── README.md
 ```
 
-> **Observação:** A estrutura acima representa a organização lógica dos recursos utilizados pelo aplicativo. Os diretórios e caminhos físicos devem corresponder aos cadastrados no `pubspec.yaml`.
+*Observação: a estrutura apresenta as principais pastas e arquivos utilizados no desenvolvimento, sem listar todos os arquivos internos do repositório.*
 
----
+## Funcionamento do sistema
 
-# Funcionamento do sistema
-
-## 1. Carregamento de dados
+### Carregamento de dados
 
 O aplicativo utiliza a biblioteca `dart:convert` para interpretar os arquivos JSON.
 
-O carregamento dos arquivos é realizado por meio de `rootBundle.loadString()`, permitindo acessar os recursos disponibilizados nos assets do Flutter.
+O carregamento é realizado por meio de `rootBundle.loadString()`, permitindo acessar os arquivos disponibilizados nos assets do Flutter.
 
-Após a leitura, os dados são convertidos em estruturas Dart utilizando `jsonDecode()`.
+Os dados são convertidos em objetos por meio de métodos `fromJson()`.
 
-### Classes responsáveis pelos dados
+As principais classes responsáveis por essa organização são:
 
-| Classe | Responsabilidade |
-|---|---|
-| `Personagem` | Representa os dados individuais de cada personagem. |
-| `ConteudoPagina` | Organiza as informações de uma página, incluindo título, imagem, parágrafos, itens e conteúdos complementares. |
-| `ConteudoApp` | Reúne as informações das páginas História, Mascote e Projeto. |
+- **Personagem:** representa os dados individuais de cada personagem.
+- **ConteudoPagina:** organiza título, imagem, parágrafos, itens e figuras adicionais.
+- **ConteudoApp:** reúne as informações utilizadas pelas páginas de História e Projeto.
+- **FiguraConteudo:** representa imagens complementares acompanhadas de título e fonte.
 
-## 2. Conversão dos dados
+### Otimização do carregamento
 
-Após a leitura dos arquivos JSON, os dados são transformados em objetos Dart por meio dos métodos de conversão `fromJson()`.
+O projeto utiliza variáveis `Future` para armazenar os resultados das leituras dos arquivos JSON.
 
-Essa organização facilita o acesso às informações, evitando a necessidade de manipular diretamente estruturas JSON em cada página do aplicativo.
+Dessa forma, diferentes partes do aplicativo podem reutilizar os dados já carregados, evitando leituras desnecessárias.
 
-## 3. Otimização do carregamento
+### Navegação
 
-O projeto utiliza variáveis do tipo `Future` para armazenar os resultados das leituras dos arquivos JSON.
+A navegação entre as páginas utiliza o sistema de rotas do Flutter, por meio de `Navigator` e `MaterialPageRoute`.
 
-Dessa maneira, diferentes páginas podem reutilizar os dados carregados, reduzindo leituras desnecessárias e evitando repetir o processamento das mesmas informações.
+Os acessos são realizados pelos botões presentes na barra superior e nos cartões da página inicial.
 
-## 4. Navegação
+O usuário também pode retornar à página anterior por meio dos botões de voltar.
 
-A navegação entre as páginas utiliza os recursos nativos do Flutter, principalmente `Navigator` e `MaterialPageRoute`.
+### Carrossel de personagens
 
-As páginas são abertas por meio de botões presentes no menu superior e na página inicial.
+O carrossel utiliza o componente `PageView.builder`, permitindo navegar entre os personagens por meio de gestos ou botões laterais.
 
-O sistema também permite retornar à página anterior utilizando os mecanismos de navegação do aplicativo.
+Também apresenta um contador que informa a posição atual do personagem.
 
-A utilização de rotas permite organizar a navegação sem precisar reconstruir toda a aplicação a cada mudança de página.
+A navegação possui animações e permite retornar ao primeiro personagem após alcançar o último.
 
-## 5. Carrossel de personagens
+### Apresentação detalhada dos personagens
 
-O carrossel utiliza o widget `PageView.builder`, acompanhado de um `PageController`.
+Na página de personagens, o usuário pode expandir cada cartão para visualizar informações adicionais.
 
-Esse recurso permite apresentar os personagens individualmente e navegar entre eles por meio de gestos horizontais ou botões laterais.
+O componente `ExpansionTile` apresenta a descrição completa e uma imagem de renderização do personagem.
 
-### Características do carrossel
+## Tratamento de imagens
 
-- Navegação horizontal por gestos.
-- Botões para avançar e retroceder.
-- Controle da posição atual por meio de `PageController`.
-- Indicador da posição do personagem no formato `1 de 16`.
-- Navegação circular, permitindo retornar ao primeiro personagem após o último e vice-versa.
+O aplicativo possui uma função reutilizável chamada `construirCardImagem()`.
 
-## 6. Tratamento de imagens
+Ela permite trabalhar com imagens locais e imagens carregadas pela internet.
 
-O aplicativo possui uma função reutilizável chamada `construirCardImagem()`, responsável por padronizar a apresentação das imagens.
+O código também utiliza imagens específicas para os sprites e renders dos personagens, organizadas por seus respectivos IDs.
 
-Essa função permite trabalhar com imagens armazenadas localmente e imagens carregadas pela internet.
+Além disso, possui tratamento de erros para substituir imagens que não puderem ser carregadas pelo logotipo padrão do aplicativo.
 
-Também possui tratamento de erros para substituir imagens que não puderem ser carregadas por uma imagem alternativa, utilizando o logotipo padrão do aplicativo.
+## Identidade visual
 
-A utilização de componentes reutilizáveis facilita a manutenção e mantém a consistência visual entre as diferentes páginas.
-
----
-
-# Identidade visual
-
-A interface do Elixir Corp utiliza uma paleta de cores baseada em tons de roxo, estabelecendo uma identidade visual consistente entre as páginas.
-
-## Paleta de cores
+A interface utiliza uma paleta de cores baseada em tons de roxo:
 
 | Elemento | Código hexadecimal |
 |---|---|
@@ -293,15 +270,14 @@ A interface do Elixir Corp utiliza uma paleta de cores baseada em tons de roxo, 
 | Roxo escuro | `#35104F` |
 | Roxo claro | `#F3E8FA` |
 
-O design utiliza bordas arredondadas, sombras, cartões e imagens para organizar as informações e destacar os elementos importantes da interface.
+O projeto também utiliza duas fontes personalizadas:
 
-A combinação desses recursos busca proporcionar uma experiência visual agradável e facilitar a identificação dos diferentes conteúdos do aplicativo.
+- **MomoTrust:** utilizada como fonte principal da interface.
+- **Redact:** utilizada em títulos e elementos de destaque.
 
----
+O design utiliza bordas arredondadas, sombras, gradientes e cartões para organizar as informações.
 
-# Equipe de desenvolvimento
-
-O desenvolvimento do Elixir Corp contou com a participação de integrantes responsáveis por diferentes áreas do projeto.
+## Equipe de desenvolvimento
 
 | Integrante | Responsabilidade |
 |---|---|
@@ -311,14 +287,8 @@ O desenvolvimento do Elixir Corp contou com a participação de integrantes resp
 | Maria Caetano Rizzo | Desenvolvedora mobile e desenvolvedora de personagem. |
 | Arthur Paixão | Roteirista e desenvolvedor da documentação. |
 
----
+## Considerações finais
 
-# Considerações finais
+O Elixir Corp foi desenvolvido utilizando Flutter e Dart, com organização de dados em arquivos JSON e componentes reutilizáveis.
 
-O Elixir Corp foi desenvolvido utilizando Flutter e Dart, com uma estrutura que combina componentes reutilizáveis, navegação entre páginas e organização de dados por meio de arquivos JSON.
-
-A utilização de modelos próprios para representar personagens e conteúdos informativos permite manter os dados separados da interface, facilitando a manutenção e a atualização das informações.
-
-Além disso, a utilização de widgets nativos do Flutter, associada a componentes personalizados, possibilita construir uma interface organizada e adaptável às necessidades do projeto.
-
-O aplicativo representa uma solução de apresentação institucional e informativa da Elixir Corp, reunindo em um único ambiente sua história, seus personagens, seu mascote, seu projeto e sua equipe.
+A separação entre os dados e a interface facilita a manutenção do aplicativo, permitindo atualizar informações e adicionar conteúdos sem precisar reconstruir toda a estrutura visual das páginas.
